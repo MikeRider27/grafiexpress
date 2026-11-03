@@ -2,12 +2,26 @@
 {% load i18n admin_static %}
 
 {% block extrastyle %}{{ block.super }}<link rel="stylesheet" type="text/css" href="{% static "admin/css/login.css" %}" />
-<link rel="stylesheet" type="text/css" href="{% static "css/grafiexpress-tema.css" %}" />
-<link rel="stylesheet" type="text/css" href="{% static "css/grafiexpress-responsive.css" %}" />
+<link rel="stylesheet" type="text/css" href="{% static "css/grafiexpress-tema.css" %}?v=3" />
+<link rel="stylesheet" type="text/css" href="{% static "css/grafiexpress-responsive.css" %}?v=3" />
 {{ form.media }}
 {% endblock %}
 
 {% block bodyclass %}{{ block.super }} login{% endblock %}
+
+{% block extrahead %}{{ block.super }}
+<link rel="icon" type="image/png" href="{% static 'img/isotipo-color.png' %}">
+<meta name="theme-color" content="#14262b">
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+    <img class="gx-login-logo" src="{% static 'img/logo-color.png' %}" alt="GrafiExpress">
+</h1>
+<p class="gx-login-lema">Imprenta Offset y Digital</p>
+{% endblock %}
+
+{% block footer %}<p class="gx-login-pie">GrafiExpress S.A. · Sistema de gestión</p>{% endblock %}
 
 {% block usertools %}{% endblock %}
 
